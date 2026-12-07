@@ -1,15 +1,12 @@
 # mayday-trainer-ios — iOS Build Record
 
-Stage: BUILDING (advanced from NOT STARTED on 2026-12-06, ios-port-push-daily first run).
+Stage: BUILDING (CI compile-proof GREEN on the flipped core; signed build pending the ASC app record).
 
-Done 2026-12-06:
-- Capacitor 7 project scaffolded in ~/workspace/appstore-apps/mayday-trainer-ios/ — www/ holds the app's shipped Android web core (byte copy; provenance in the port queue), capacitor.config.json set to the Android-matching bundle ID, package.json mirrors the HeartFund pattern (@capacitor 7.6.11).
-- iOS platform generated: `cap add ios` ✔ (ios/App Xcode project present). SPM conversion follows the HeartFund pattern at first archive.
-- Bundle ID registered in App Store Connect (see queue for resource ID).
-- Private GitHub repo merg357/mayday-trainer-ios created (HTTP 201).
-
-Next steps (next runs):
-1. Bridge audit of the Android web core (AndroidBridge surface, iOS cuts per port audit — promo-code entry NEVER ships on iOS).
-2. Icon set + 2–3 alternate icons baked for PPO.
-3. App Store provisioning profile (fleet Distribution cert H6W82FWTPQ) + repo CI secrets; GitHub Actions signed archive → TestFlight.
-4. Listing pack from the Play listing record; screenshots 1320×2868 from the real UI; submission prep via ASC API.
+## 2026-12-07 (ios-port-push-daily)
+- PRICING TRUTH CORRECTED: Dec-6 scaffold used the v1.0 paid-upfront core. The Dec-4 flip made Mayday FREE + $0.99 pro_unlock (v1.1.0 vc2, app-src-v12 asset, sent to Play 2026-12-04). The iOS port now uses the app-src-v12 core.
+- iOS cuts: promo-code entry REMOVED (same fleet pattern as Pump Ops), store wording → App Store. JS syntax-verified.
+- Native bridge (new): MaydayBridgePlugin.swift + StoreKitManager.swift — same fleet contract as Pump Ops (BillingBridge via StoreKit `pro_unlock`; AndroidBridge exports/print/setSubScreen/getFirstInstallTime).
+- Project regenerated as Capacitor 7 + SPM, deployment target iOS 15.0, version 1.1 (2). Real icon + 2 alternates + splash.
+- App Store provisioning profile via ASC API: "Mayday Trainer App Store" ba09e085-dc92-45a5-a0c5-40c0dfde38bc (ACTIVE).
+- GitHub repo merg357/mayday-trainer-ios pushed; 7 CI secrets set; compile-proof SUCCESS incl. flipped-core rebuild (47835896905).
+- Pricing: FREE + $0.99 pro_unlock IAP (Play parity). Next: ASC app record → IAP product → signed build → TestFlight → listing pack → submit.
