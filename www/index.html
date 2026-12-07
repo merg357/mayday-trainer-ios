@@ -337,6 +337,22 @@ html[data-motion="reduced"] nav button,
 html[data-motion="reduced"] .opt,
 html[data-motion="reduced"] .switch,
 html[data-motion="reduced"] .switch::after { transition: none; }
+
+/* ---- Pro / promo / landing (v1.1) ---- */
+.backbtn { display: inline-flex; align-items: center; background: none; border: 0; color: var(--primary); font-size: 15.5px; font-weight: 700; padding: 8px 10px 8px 0; min-height: 44px; cursor: pointer; font-family: var(--font); }
+.sheetback { display: inline-flex; align-items: center; background: none; border: 0; color: var(--primary); font-size: 15px; font-weight: 700; padding: 6px 10px 6px 0; min-height: 40px; cursor: pointer; font-family: var(--font); }
+.promo-row { display: flex; gap: var(--sp-2); margin-top: var(--sp-2); }
+.promo-row input { flex: 1 1 0; min-width: 0; text-transform: uppercase; }
+.promo-status { font-size: 13.5px; margin: var(--sp-2) 0 0; min-height: 18px; color: var(--on-variant); }
+.promo-status.err { color: var(--danger); }
+.promo-status.ok { color: var(--success); }
+.probadge { display: inline-block; background: var(--accent-grad); color: var(--primary-ink); border-radius: 6px; padding: 2px 7px; font-size: 11px; font-weight: 800; letter-spacing: .4px; vertical-align: 2px; margin-left: 6px; }
+.lockcard { border: 1px dashed var(--primary); background: var(--primary-dim); }
+.tierlist { list-style: none; margin: 0 0 var(--sp-3); padding: 0; }
+.tierlist li { padding: 3px 0 3px 22px; position: relative; }
+.tierlist li:before { content: "✓"; position: absolute; left: 2px; color: var(--success); font-weight: 700; }
+ol.howto { margin: 0; padding-left: 20px; }
+ol.howto li { padding: 3px 0; }
 </style>
 </head>
 <body>
@@ -436,6 +452,7 @@ html[data-motion="reduced"] .switch::after { transition: none; }
         <div id="drill-list"></div>
       </div>
       <div id="drill-run" style="display:none">
+        <button class="backbtn" onclick="renderDrillHome();syncSub()">‹ Drills</button>
         <div class="timer"><span id="d-clock">0:00.0</span><small id="d-phase">READ THE SCENARIO</small></div>
         <div class="card">
           <h3 id="d-title"></h3>
@@ -527,6 +544,7 @@ html[data-motion="reduced"] .switch::after { transition: none; }
       <div class="statgrid" id="stats-grid"></div>
       <h2>History</h2>
       <div class="card" id="stats-history"></div>
+      <div id="stats-history-lock"></div>
       <div class="btnrow">
         <button class="btn" onclick="clearHistory()">Clear drill history</button>
       </div>
@@ -535,6 +553,17 @@ html[data-motion="reduced"] .switch::after { transition: none; }
     <!-- ============ MORE ============ -->
     <section class="view" id="view-more">
       <div class="aid"><span>⚠</span><span><b>TRAINING AID</b> — Not for use during a live incident. Follow your department's SOP; where your SOP differs from this app, your SOP governs.</span></div>
+      <h2>Pro</h2>
+      <div class="card">
+        <p><strong id="more-pro-label">Free version</strong></p>
+        <p class="mut" id="more-pro-hint"></p>
+        <div class="btnrow">
+          <button class="btn" id="more-pro-btn" onclick="openPro('more')">See Pro</button>
+          <button class="btn" onclick="openHome(true)">Welcome &amp; how to use</button>
+        </div>
+        
+      </div>
+
       <h2>Settings</h2>
       <div class="card">
         <div class="switchrow">
@@ -547,7 +576,7 @@ html[data-motion="reduced"] .switch::after { transition: none; }
       <div class="card">
         <p>Mayday Trainer drills the MAYDAY radio call — LUNAR report, call-type judgment, and the GRAB LIVES self-survival sequence — until it's automatic. Built for firefighters, by a firefighter/paramedic's shop.</p>
         <p><b>Training aid only.</b> This app teaches published mayday doctrine for practice. It is not a substitute for your department's SOPs, your academy training, or the judgment of your officers. Do not use it during a live incident.</p>
-        <p class="mut">Paid app, full features for every buyer. No accounts, no ads, no analytics, no network access — the app declares zero permissions and works fully offline.</p>
+        <p class="mut">Free to download — the builder, the full Reference and 3 scenarios are free; Pro (all 8 scenarios + full drill history) is a $0.99 one-time unlock. No accounts, no ads, no analytics. The app declares only the App Store Billing permission and works fully offline.</p>
       </div>
       <h2>Sources</h2>
       <div class="card">
@@ -569,6 +598,77 @@ html[data-motion="reduced"] .switch::after { transition: none; }
           <button class="btn" onclick="resetAll()">Reset all app data</button>
         </div>
       </div>
+    </section>
+    <!-- ================= HOME / LANDING ================= -->
+    <section class="view" id="view-home">
+      <button class="backbtn" id="home-back" style="display:none" onclick="PRBack()">‹ More</button>
+      <h2>Mayday Trainer</h2>
+      <p class="lede">The MAYDAY radio call, drilled until it is muscle memory — the LUNAR report, call-type judgment, and the GRAB LIVES self-survival sequence.</p>
+      <p>Mayday Trainer turns the MAYDAY radio call into muscle memory. Built for firefighter mayday training, it drills the LUNAR report — Location, Unit, Name, Assignment &amp; Air, Resources needed — until the full call comes out whole, in order, under pressure. The guided builder assembles your exact transmission as you go; timed drills grade you field by field against the standard, with the correct transmission and the reasoning after every drill.</p>
+      <p>The full doctrine Reference rides along: the five MAYDAY parameters and the 30-second rule, GRAB LIVES step by step, MAYDAY vs Emergency Traffic, the other report formats, and RIT &amp; radio terms — drawn from the National Fire Academy's “Calling the MAYDAY” curriculum and the IAFF Fire Ground Survival program, and cited in the app.</p>
+      <div class="card">
+        <h3>Free vs Pro</h3>
+        <p><strong>Free — included for everyone:</strong></p>
+        <ul class="tierlist">
+          <li>The full LUNAR call builder — assemble your exact transmission, field by field</li>
+          <li>The complete Reference — LUNAR, the MAYDAY parameters, GRAB LIVES, MAYDAY vs Emergency Traffic, RIT &amp; radio terms</li>
+          <li>3 training scenarios: Lost off the line · Low air, no exit · The bowing wall</li>
+          <li>Drill summary stats — drills taken, pass rate, best time</li>
+        </ul>
+        <p><strong>Pro — $0.99, one time:</strong></p>
+        <ul class="tierlist">
+          <li>All 8 scenarios — plus entanglement, SCBA regulator failure, the missing-at-PAR call, and the second call-type judgment scenario</li>
+          <li>Full drill history (the free version shows the latest 5)</li>
+          <li>Everything in Free, forever — one time, no subscription</li>
+        </ul>
+        <p class="note" id="home-gf-note" style="display:none">You bought Mayday Trainer when it was a paid app — your Pro is already on, permanently. Thank you.</p>
+        <p class="note">Bought Mayday Trainer before it went free? You keep Pro — automatically, on this device. See the Pro screen under More.</p>
+      </div>
+      <div class="card">
+        <h3>How to use it</h3>
+        <ol class="howto">
+          <li>In <b>Builder</b>, walk the five LUNAR fields — floor, side, area; unit; name; assignment &amp; air; resources — and read the assembled transmission at the bottom. Save your unit, name and rank once and the builder pre-fills them every time.</li>
+          <li>In <b>Drills</b>, pick a scenario (or take a random one), read it, key the mic, and make the call against the clock — the right call type first, then LUNAR in order.</li>
+          <li>After each drill, read the field-by-field grade: what you transmitted, the correct answer, and why. Many academies grade the full LUNAR call at two minutes or less; the sharp end is under 60 seconds.</li>
+          <li>In <b>Reference</b>, study LUNAR, the MAYDAY parameters, GRAB LIVES, and the radio terms until they are automatic.</li>
+          <li>In <b>Stats</b>, watch your pass rate, best time and history build (Pro: the full history).</li>
+          <li>In <b>More</b>, find Pro &amp; promo codes, sources, and settings.</li>
+        </ol>
+      </div>
+      <button class="btn primary block" onclick="go('builder')">Start</button>
+      <div style="height:var(--sp-2)"></div>
+      <button class="btn block" onclick="openPro('home')">Pro — $0.99 one time</button>
+      <p class="note" style="margin-top:var(--sp-3)">TRAINING AID ONLY. Mayday Trainer teaches published mayday doctrine for practice. It is not for use during a live incident. Follow your department's SOP; where your SOP differs from this app, your SOP governs.</p>
+    </section>
+    <!-- ================= PRO ================= -->
+    <section class="view" id="view-pro">
+      <button class="backbtn" id="pro-back" onclick="PRBack()">‹ More</button>
+      <h2 id="pro-state-title">Free version</h2>
+      <p class="lede" id="pro-state-sub"></p>
+      <div class="card">
+        <h3>Free — included for everyone</h3>
+        <ul class="tierlist">
+          <li>The full LUNAR call builder — assemble your exact transmission, field by field</li>
+          <li>The complete Reference — LUNAR, the MAYDAY parameters, GRAB LIVES, MAYDAY vs Emergency Traffic, RIT &amp; radio terms</li>
+          <li>3 training scenarios: Lost off the line · Low air, no exit · The bowing wall</li>
+          <li>Drill summary stats — drills taken, pass rate, best time</li>
+        </ul>
+        <h3>Pro — $0.99, one time</h3>
+        <ul class="tierlist">
+          <li>All 8 scenarios — plus entanglement, SCBA regulator failure, the missing-at-PAR call, and the second call-type judgment scenario</li>
+          <li>Full drill history (the free version shows the latest 5)</li>
+          <li>Everything in Free, forever — one time, no subscription</li>
+        </ul>
+        <p class="note">No subscription, no ads, no account. Pro is a one-time App Store purchase that restores with your Play account.</p>
+      </div>
+      <div id="pro-buy-wrap">
+        <button class="btn primary block" id="btn-buy" onclick="buyPro()">Unlock Pro — $0.99</button>
+        <div style="height:var(--sp-2)"></div>
+        <button class="btn block" id="btn-restore" onclick="restorePurchase()">Restore purchases</button>
+        <p class="promo-status" id="billing-status"></p>
+      </div>
+      <p class="note" id="pro-gf-note" style="display:none">You bought Mayday Trainer when it was a paid app. This device keeps Pro permanently — nobody who paid ever hits a paywall here.</p>
+      
     </section>
   </main>
 
@@ -611,16 +711,98 @@ var store = {
   set: function (k, v) { try { localStorage.setItem("mayday." + k, JSON.stringify(v)); } catch (e) {} }
 };
 
+/* ================= PRO STATE (v1.1 — free + Pro flip) =================
+   Fleet pattern, mirroring RowOnce v1.1.1: purchase mirror, a distinct
+   promo entitlement, and a grandfather grant live in separate localStorage
+   keys. Promo codes per PROMO-STANDARD.md — only salted SHA-256 hashes
+   ship in these bytes; hash = sha256hex(PROMO_SALT + '|' + CODE).
+   Grandfathering: on the first run of this build, if the install's
+   firstInstallTime (native bridge) predates the flip cutoff, Pro is
+   granted permanently and persisted locally. With no native bridge
+   (preview contexts) no grant is ever made. */
+var FREE_RIGS = 2;
+var FREE_SCEN = ["s1", "s2", "s7"];
+var FLIP_CUTOFF_MS = 1796428800000; /* 2026-12-05T00:00:00Z — the flip build's release instant */
+var LS_PRO = "mayday_pro", LS_PROMO = "mayday_promo",
+    LS_GUARD = "mayday_promo_guard", LS_GF = "mayday_grandfathered",
+    LS_SEEN = "mayday_seen_v110";
+var PROMO_SALT = "mayday·promo·v1";
+var PROMO_HASHES = ["5cca3dceaecbb2caf90a8c5925a7117b92c57b03abb38cda2b02893898b20da4", "cc978b8bfacb67194f7621876f7a8a9bc15e262b064b48c6ae15b714b713fa79"];
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function hasPromo() { return lsGet(LS_PROMO) === "1"; }
+function hasGF() { return !!lsGet(LS_GF); }
+function isPro() { return lsGet(LS_PRO) === "1" || hasPromo() || hasGF(); }
+function proSource() {
+  if (hasGF()) return "grandfathered";
+  if (lsGet(LS_PRO) === "1") return "purchase";
+  if (hasPromo()) return "promo";
+  return "free";
+}
+function sha256hex(ascii){
+  function rr(v, a){ return (v >>> a) | (v << (32 - a)); }
+  const K = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const str = unescape(encodeURIComponent(ascii));
+  const len = str.length;
+  const bytes = [];
+  for(let i = 0; i < len; i++) bytes.push(str.charCodeAt(i) & 0xff);
+  const bitLen = len * 8;
+  bytes.push(0x80);
+  while(bytes.length % 64 !== 56) bytes.push(0);
+  bytes.push(0, 0, 0, 0);
+  bytes.push((bitLen >>> 24) & 0xff, (bitLen >>> 16) & 0xff, (bitLen >>> 8) & 0xff, bitLen & 0xff);
+  const w = new Array(64);
+  for(let block = 0; block < bytes.length; block += 64){
+    for(let t = 0; t < 16; t++)
+      w[t] = (bytes[block + t*4] << 24) | (bytes[block + t*4 + 1] << 16) | (bytes[block + t*4 + 2] << 8) | bytes[block + t*4 + 3];
+    for(let t = 16; t < 64; t++){
+      const s0 = rr(w[t-15], 7) ^ rr(w[t-15], 18) ^ (w[t-15] >>> 3);
+      const s1 = rr(w[t-2], 17) ^ rr(w[t-2], 19) ^ (w[t-2] >>> 10);
+      w[t] = (w[t-16] + s0 + w[t-7] + s1) | 0;
+    }
+    let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for(let t = 0; t < 64; t++){
+      const S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (h + S1 + ch + K[t] + w[t]) | 0;
+      const S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);
+      const mj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + mj) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    H = [(H[0]+a)|0, (H[1]+b)|0, (H[2]+c)|0, (H[3]+d)|0, (H[4]+e)|0, (H[5]+f)|0, (H[6]+g)|0, (H[7]+h)|0];
+  }
+  return H.map(x => ('0000000' + (x >>> 0).toString(16)).slice(-8)).join('');
+}
+function checkGrandfather() {
+  if (hasGF()) return true;
+  if (lsGet(LS_SEEN)) return false; /* not the first run of this build */
+  try {
+    if (window.AndroidBridge && typeof AndroidBridge.getFirstInstallTime === "function") {
+      var t = Number(AndroidBridge.getFirstInstallTime());
+      if (isFinite(t) && t > 0 && t < FLIP_CUTOFF_MS) {
+        lsSet(LS_GF, JSON.stringify({ at: new Date().toISOString(), install: t }));
+        return true;
+      }
+    }
+  } catch (e) {}
+  return false;
+}
+checkGrandfather();
+
 /* ================= navigation ================= */
 var VIEWS = ["builder", "drills", "ref", "stats", "more"];
-function go(view) {
-  VIEWS.forEach(function (v) {
-    $("view-" + v).classList.toggle("active", v === view);
-    $("nav-" + v).classList.toggle("on", v === view);
-  });
-  if (view === "stats") renderStats();
-  if (view === "drills") renderDrillHome();
-}
+var TOPVIEWS = VIEWS;
+function go(view) { window.__subKind = ""; showView(view); }
 
 /* ================= chips helper ================= */
 function chipGroup(elId, values, multi, initial, onChange) {
@@ -847,6 +1029,12 @@ function renderDrillHome() {
     '<div class="stat"><div class="n">' + (best != null ? fmtTime(best) : "—") + '</div><div class="l">BEST TIME</div></div>';
   $("drill-list").innerHTML = SCEN.map(function (s, i) {
     var done = hist.filter(function (h) { return h.scen === s.id && h.pass; }).length;
+    var locked = !isPro() && FREE_SCEN.indexOf(s.id) < 0;
+    if (locked) {
+      return '<div class="card"><h3>' + esc(s.title) + ' <span class="probadge">PRO</span></h3>' +
+        '<p class="mut">' + (s.type === "mayday" ? "MAYDAY scenario — full LUNAR call" : "Call-type judgment — is this a MAYDAY?") + "</p>" +
+        '<div class="btnrow"><button class="btn" onclick="openPro(\'drills\')">Unlock with Pro — $0.99</button></div></div>';
+    }
     return '<div class="card"><h3>' + esc(s.title) + (done ? ' <span class="pill pass">PASSED</span>' : "") + "</h3>" +
       '<p class="mut">' + (s.type === "mayday" ? "MAYDAY scenario — full LUNAR call" : "Call-type judgment — is this a MAYDAY?") + "</p>" +
       '<div class="btnrow"><button class="btn" onclick="startDrill(' + i + ')">Drill this scenario</button></div></div>';
@@ -856,7 +1044,9 @@ function renderDrillHome() {
   $("drill-result").style.display = "none";
 }
 function startDrill(idx) {
-  var s = idx < 0 ? SCEN[Math.floor(Math.random() * SCEN.length)] : SCEN[idx];
+  var pool = isPro() ? SCEN : SCEN.filter(function (x) { return FREE_SCEN.indexOf(x.id) >= 0; });
+  var s = idx < 0 ? pool[Math.floor(Math.random() * pool.length)] : SCEN[idx];
+  if (!isPro() && FREE_SCEN.indexOf(s.id) < 0) { openPro("drills"); return; }
   var qs = [];
   var isMayday = s.type === "mayday";
   qs.push({
@@ -883,6 +1073,7 @@ function startDrill(idx) {
   $("drill-home").style.display = "none";
   $("drill-result").style.display = "none";
   $("drill-run").style.display = "";
+  syncSub();
   $("d-title").textContent = s.title;
   $("d-story").textContent = s.story;
   $("d-clock").textContent = "0:00.0";
@@ -890,7 +1081,7 @@ function startDrill(idx) {
   $("d-stage").innerHTML =
     '<p class="mut">Read it like it is happening to you. When you\'re ready, key the mic — the clock starts, and you make the call the way you would on the fireground: the right call first, then LUNAR in order.</p>' +
     '<div class="btnrow"><button class="btn danger" onclick="keyMic()">🎙 Key the mic — start the call</button></div>' +
-    '<div class="btnrow"><button class="btn ghost" onclick="renderDrillHome()">Back to the deck</button></div>';
+    '<div class="btnrow"><button class="btn ghost" onclick="renderDrillHome();syncSub()">Back to the deck</button></div>';
 }
 function keyMic() {
   drill.started = Date.now();
@@ -949,7 +1140,7 @@ function finishDrill() {
     '<div class="mut">' + band + "</div></div>" +
     rows +
     '<div class="btnrow"><button class="btn danger" onclick="startDrill(-1)">Drill again — new scenario</button></div>' +
-    '<div class="btnrow"><button class="btn" onclick="startDrill(' + SCEN.indexOf(drill.scen) + ')">Repeat this scenario</button><button class="btn ghost" onclick="renderDrillHome()">Back to the deck</button></div>';
+    '<div class="btnrow"><button class="btn" onclick="startDrill(' + SCEN.indexOf(drill.scen) + ')">Repeat this scenario</button><button class="btn ghost" onclick="renderDrillHome();syncSub()">Back to the deck</button></div>';
 }
 
 /* ================= STATS ================= */
@@ -963,11 +1154,15 @@ function renderStats() {
     '<div class="stat"><div class="n">' + (hist.length ? Math.round(100 * passed / hist.length) + "%" : "—") + '</div><div class="l">PASS RATE</div></div>' +
     '<div class="stat"><div class="n">' + (best != null ? fmtTime(best) : "—") + '</div><div class="l">BEST TIME</div></div>' +
     '<div class="stat"><div class="n">' + (avg != null ? avg + "%" : "—") + '</div><div class="l">AVG SCORE</div></div>';
-  $("stats-history").innerHTML = hist.length ? hist.map(function (h) {
+  var histShown = isPro() ? hist : hist.slice(0, 5);
+  $("stats-history").innerHTML = histShown.length ? histShown.map(function (h) {
     var d = new Date(h.date);
     return '<div class="hist"><div class="h-top"><span>' + esc(h.title) + '</span><span class="pill ' + (h.pass ? "pass" : "fail") + '">' + (h.pass ? "PASS" : "FAIL") + "</span></div>" +
       '<div class="h-sub">' + d.toLocaleDateString("en-US") + " " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + " · " + h.score + "/" + h.total + " fields · " + fmtTime(h.secs) + "</div></div>";
   }).join("") : '<p class="mut">No drills yet. Head to Drills and make your first call.</p>';
+  var shl = $("stats-history-lock");
+  if (shl) shl.innerHTML = (!isPro() && hist.length > 5)
+    ? '<div class="card lockcard"><p class="note">The free version shows your latest 5 drills. Pro shows the full history.</p><div class="btnrow"><button class="btn" onclick="openPro(\'stats\')">Unlock Pro — $0.99</button></div></div>' : "";
 }
 function clearHistory() {
   store.set("history", []);
@@ -1008,6 +1203,168 @@ builderInit();
 renderGrab();
 renderDrillHome();
 settingsInit();
+</script>
+<script>
+"use strict";
+/* ================= PRO UI / BILLING / PROMO (v1.1) =================
+   Bridge contract (fleet-identical, RowOnce v1.1.1): the web core calls
+   BillingBridge.buy() / restore() / refresh() with ZERO arguments;
+   native pushes state as a JSON STRING through window.__onBilling.
+   No bridge (preview) settles honestly and NEVER fake-unlocks. */
+var billingSeq = 0;
+function cap1(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function sheetOpen() { var w = $("sheet-wrap"); return !!(w && w.classList.contains("open")); }
+function syncSub() {
+  var sub = !!window.__subKind || sheetOpen() || (typeof window.__drillActive === "function" && window.__drillActive());
+  try { if (window.AndroidBridge && AndroidBridge.setSubScreen) AndroidBridge.setSubScreen(sub); } catch (e) {}
+}
+function showView(view) {
+  var all = TOPVIEWS.concat(["home", "pro"]);
+  all.forEach(function (v) {
+    var el = $("view-" + v); if (el) el.classList.toggle("active", v === view);
+    var nb = $("nav-" + v); if (nb) nb.classList.toggle("on", v === view);
+  });
+  window.__curView = view;
+  var el2 = $("view-" + view); if (el2) el2.scrollTop = 0;
+  if (view === "drills" && typeof renderDrillStats === "function") renderDrillStats();
+  if (view === "drills" && typeof renderDrillHome === "function") renderDrillHome();
+  if (view === "rigs" && typeof renderRigs === "function") renderRigs();
+  if (view === "stats" && typeof renderStats === "function") renderStats();
+  if (view === "pro") renderProState();
+  syncSub();
+}
+function openPro(from) {
+  var t = (TOPVIEWS.indexOf(from) >= 0 || from === "home") ? from
+    : (TOPVIEWS.indexOf(window.__curView) >= 0 ? window.__curView : "more");
+  window.__backTarget = t; window.__subKind = "pro";
+  $("pro-back").textContent = "‹ " + cap1(t);
+  showView("pro");
+}
+function openHome(fromMore) {
+  if (fromMore) {
+    window.__backTarget = "more"; window.__subKind = "home";
+    $("home-back").style.display = ""; $("home-back").textContent = "‹ More";
+  } else {
+    window.__subKind = ""; $("home-back").style.display = "none";
+  }
+  showView("home");
+}
+window.PRBack = function () {
+  if (sheetOpen()) { closeSheet(); return; }
+  if (typeof window.__drillBack === "function" && window.__drillBack()) return;
+  if (window.__subKind) { var t = window.__backTarget || "more"; window.__subKind = ""; showView(t); }
+};
+window.__onNativeResume = function () { renderProState(); };
+
+/* ---------- Pro state rendering ---------- */
+function renderProState() {
+  var src = proSource(), pro = src !== "free";
+  var title = $("pro-state-title"), sub = $("pro-state-sub");
+  if (title) {
+    if (src === "grandfathered") {
+      title.textContent = "Pro — grandfathered";
+      sub.textContent = "You bought Mayday Trainer when it was a paid app, so Pro is on for you permanently — every feature, no paywall, ever. Thank you.";
+    } else if (src === "promo") {
+      title.textContent = "Pro — promo code";
+      sub.textContent = "Turned on by a promo code on this device. All 8 scenarios and your full drill history are on. Thank you.";
+    } else if (src === "purchase") {
+      title.textContent = "Pro is on";
+      sub.textContent = "All 8 scenarios and your full drill history are on. Thank you.";
+    } else {
+      title.textContent = "Free version";
+      sub.textContent = "The LUNAR builder, the full Reference and 3 scenarios are free. Pro adds all 8 scenarios and your full drill history — $0.99, one time.";
+    }
+  }
+  var bw = $("pro-buy-wrap"); if (bw) bw.style.display = pro ? "none" : "block";
+  var pc = $("promo-pro-card"); if (pc) pc.style.display = pro ? "none" : "block";
+  var mw = $("promo-more-wrap"); if (mw) mw.style.display = pro ? "none" : "block";
+  var gn = $("pro-gf-note"); if (gn) gn.style.display = src === "grandfathered" ? "block" : "none";
+  var hn = $("home-gf-note"); if (hn) hn.style.display = src === "grandfathered" ? "block" : "none";
+  var ml = $("more-pro-label"), mh = $("more-pro-hint"), mb = $("more-pro-btn");
+  if (ml) {
+    ml.textContent = src === "grandfathered" ? "Pro — grandfathered"
+      : src === "promo" ? "Pro — promo code"
+      : src === "purchase" ? "Pro — active" : "Free version";
+    mh.textContent = pro ? "All 8 scenarios and your full drill history are on."
+      : "The LUNAR builder, the full Reference and 3 scenarios are free. Pro adds all 8 scenarios and your full drill history — $0.99, one time.";
+    mb.textContent = pro ? "Pro ✓" : "See Pro";
+  }
+  if (window.__curView === "rigs" && typeof renderRigs === "function") renderRigs();
+  if (window.__curView === "drills" && typeof renderDrillHome === "function") renderDrillHome();
+  if (window.__curView === "stats" && typeof renderStats === "function") renderStats();
+  if (window.__curView === "drills" && typeof renderDrillStats === "function") renderDrillStats();
+}
+
+/* ---------- Promo codes (PROMO-STANDARD) ---------- */
+
+
+
+
+/* ---------- Billing (0-arg calls; string pushes) ---------- */
+function billingLine(txt) {
+  var a = $("billing-status"); if (a) a.textContent = txt;
+  var b = $("more-billing-status"); if (b) b.textContent = txt;
+}
+function buyPro() {
+  if (isPro()) { billingLine("Pro is already on for this device."); return; }
+  if (window.BillingBridge && BillingBridge.buy) {
+    billingLine("Opening App Store checkout…");
+    var seq = billingSeq;
+    setTimeout(function () {
+      if (billingSeq === seq && !isPro())
+        billingLine("App Store didn't respond — nothing was charged. Check your connection, or use Restore if you already bought Pro.");
+    }, 7000);
+    BillingBridge.buy();
+  } else {
+    billingLine("App Store billing isn't available in this preview — nothing was charged.");
+  }
+}
+function restorePurchase() {
+  if (window.BillingBridge && BillingBridge.restore) {
+    billingLine("Checking App Store for a past purchase…");
+    var seq = billingSeq;
+    setTimeout(function () {
+      if (billingSeq === seq && !isPro())
+        billingLine("App Store didn't respond — nothing was changed.");
+    }, 8000);
+    BillingBridge.restore();
+  } else billingLine("App Store billing isn't available in this preview.");
+}
+window.__onBilling = function (b) {
+  try {
+    if (!b) return;
+    if (typeof b === "string") { try { b = JSON.parse(b); } catch (e) { return; } }
+    billingSeq++;
+    if (b.owned) {
+      lsSet(LS_PRO, "1");
+      billingLine("Pro is active on this device.");
+    } else if (b.status === "ready") {
+      billingLine("App Store is ready" + (b.price ? " — Pro is " + b.price + ", one time." : "."));
+    } else if (b.status === "unavailable") {
+      billingLine(b.debug ? "App Store billing: unavailable (" + b.debug + ")" : "App Store billing is unavailable on this device right now.");
+    } else if (b.status === "connecting") {
+      billingLine("Connecting to App Store…");
+    }
+    renderProState();
+  } catch (e) {}
+};
+
+/* ---------- Drill back-state ---------- */
+window.__drillActive = function () {
+  var r = $("drill-run"), x = $("drill-result");
+  return !!((r && r.style.display !== "none") || (x && x.style.display !== "none"));
+};
+window.__drillBack = function () {
+  if (window.__drillActive()) { renderDrillHome(); syncSub(); return true; }
+  return false;
+};
+
+/* ---------- First run of the flip build ---------- */
+(function flipInit() {
+  renderProState();
+  if (window.BillingBridge && BillingBridge.refresh) { try { BillingBridge.refresh(); } catch (e) {} }
+  if (!lsGet(LS_SEEN)) { lsSet(LS_SEEN, "1"); openHome(false); }
+})();
 </script>
 </body>
 </html>
