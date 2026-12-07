@@ -1,0 +1,6 @@
+{
+  "appId": "com.mergifystudios.maydaytrainer",
+  "appName": "Mayday Trainer",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
