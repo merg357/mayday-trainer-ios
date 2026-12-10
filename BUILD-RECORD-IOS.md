@@ -10,3 +10,5 @@ Stage: BUILDING (CI compile-proof GREEN on the flipped core; signed build pendin
 - App Store provisioning profile via ASC API: "Mayday Trainer App Store" ba09e085-dc92-45a5-a0c5-40c0dfde38bc (ACTIVE).
 - GitHub repo merg357/mayday-trainer-ios pushed; 7 CI secrets set; compile-proof SUCCESS incl. flipped-core rebuild (47835896905).
 - Pricing: FREE + $0.99 pro_unlock IAP (Play parity). Next: ASC app record → IAP product → signed build → TestFlight → listing pack → submit.
+
+- ASC app record CREATED 2026-12-09: **6845263872** (Mayday Trainer: LUNAR Drills, bundle com.mergifystudios.maydaytrainer) — via scripted ASC web session (tunnel route, asc_create_app_tun2.py); verified by ASC API GET /v1/apps.
