@@ -555,10 +555,10 @@ ol.howto li { padding: 3px 0; }
       <div class="aid"><span>⚠</span><span><b>TRAINING AID</b> — Not for use during a live incident. Follow your department's SOP; where your SOP differs from this app, your SOP governs.</span></div>
       <h2>Pro</h2>
       <div class="card">
-        <p><strong id="more-pro-label">Free version</strong></p>
+        <p><strong id="more-pro-label">Everything is included</strong></p>
         <p class="mut" id="more-pro-hint"></p>
         <div class="btnrow">
-          <button class="btn" id="more-pro-btn" onclick="openPro('more')">See Pro</button>
+          <button class="btn" id="more-pro-btn" onclick="openPro('more')">What's included</button>
           <button class="btn" onclick="openHome(true)">Welcome &amp; how to use</button>
         </div>
         
@@ -576,7 +576,7 @@ ol.howto li { padding: 3px 0; }
       <div class="card">
         <p>Mayday Trainer drills the MAYDAY radio call — LUNAR report, call-type judgment, and the GRAB LIVES self-survival sequence — until it's automatic. Built for firefighters, by a firefighter/paramedic's shop.</p>
         <p><b>Training aid only.</b> This app teaches published mayday doctrine for practice. It is not a substitute for your department's SOPs, your academy training, or the judgment of your officers. Do not use it during a live incident.</p>
-        <p class="mut">Free to download — the builder, the full Reference and 3 scenarios are free; Pro (all 8 scenarios + full drill history) is a $0.99 one-time unlock. No accounts, no ads, no analytics. The app declares only the App Store Billing permission and works fully offline.</p>
+        <p class="mut">Everything is included — the builder, the full Reference, all 8 scenarios and your full drill history. No accounts, no ads, no analytics, no in-app purchases. The app declares only the App Store Billing permission and works fully offline.</p>
       </div>
       <h2>Sources</h2>
       <div class="card">
@@ -607,23 +607,22 @@ ol.howto li { padding: 3px 0; }
       <p>Mayday Trainer turns the MAYDAY radio call into muscle memory. Built for firefighter mayday training, it drills the LUNAR report — Location, Unit, Name, Assignment &amp; Air, Resources needed — until the full call comes out whole, in order, under pressure. The guided builder assembles your exact transmission as you go; timed drills grade you field by field against the standard, with the correct transmission and the reasoning after every drill.</p>
       <p>The full doctrine Reference rides along: the five MAYDAY parameters and the 30-second rule, GRAB LIVES step by step, MAYDAY vs Emergency Traffic, the other report formats, and RIT &amp; radio terms — drawn from the National Fire Academy's “Calling the MAYDAY” curriculum and the IAFF Fire Ground Survival program, and cited in the app.</p>
       <div class="card">
-        <h3>Free vs Pro</h3>
-        <p><strong>Free — included for everyone:</strong></p>
+        <h3>What's included</h3>
+        <p><strong>Included:</strong></p>
         <ul class="tierlist">
           <li>The full LUNAR call builder — assemble your exact transmission, field by field</li>
           <li>The complete Reference — LUNAR, the MAYDAY parameters, GRAB LIVES, MAYDAY vs Emergency Traffic, RIT &amp; radio terms</li>
           <li>3 training scenarios: Lost off the line · Low air, no exit · The bowing wall</li>
           <li>Drill summary stats — drills taken, pass rate, best time</li>
         </ul>
-        <p><strong>Pro — $0.99, one time:</strong></p>
+        <p><strong>Also included:</strong></p>
         <ul class="tierlist">
           <li>All 8 scenarios — plus entanglement, SCBA regulator failure, the missing-at-PAR call, and the second call-type judgment scenario</li>
-          <li>Full drill history (the free version shows the latest 5)</li>
-          <li>Everything in Free, forever — one time, no subscription</li>
+          <li>Full drill history</li>
+          <li>No subscription, no ads — nothing else to buy</li>
         </ul>
         <p class="note" id="home-gf-note" style="display:none">You bought Mayday Trainer when it was a paid app — your Pro is already on, permanently. Thank you.</p>
-        <p class="note">Bought Mayday Trainer before it went free? You keep Pro — automatically, on this device. See the Pro screen under More.</p>
-      </div>
+              </div>
       <div class="card">
         <h3>How to use it</h3>
         <ol class="howto">
@@ -631,41 +630,35 @@ ol.howto li { padding: 3px 0; }
           <li>In <b>Drills</b>, pick a scenario (or take a random one), read it, key the mic, and make the call against the clock — the right call type first, then LUNAR in order.</li>
           <li>After each drill, read the field-by-field grade: what you transmitted, the correct answer, and why. Many academies grade the full LUNAR call at two minutes or less; the sharp end is under 60 seconds.</li>
           <li>In <b>Reference</b>, study LUNAR, the MAYDAY parameters, GRAB LIVES, and the radio terms until they are automatic.</li>
-          <li>In <b>Stats</b>, watch your pass rate, best time and history build (Pro: the full history).</li>
-          <li>In <b>More</b>, find Pro &amp; promo codes, sources, and settings.</li>
+          <li>In <b>Stats</b>, watch your pass rate, best time and history build (the full history).</li>
+          <li>In <b>More</b>, find the Pro screen, sources, and settings.</li>
         </ol>
       </div>
       <button class="btn primary block" onclick="go('builder')">Start</button>
       <div style="height:var(--sp-2)"></div>
-      <button class="btn block" onclick="openPro('home')">Pro — $0.99 one time</button>
+      <button class="btn block" onclick="openPro('home')">What's included</button>
       <p class="note" style="margin-top:var(--sp-3)">TRAINING AID ONLY. Mayday Trainer teaches published mayday doctrine for practice. It is not for use during a live incident. Follow your department's SOP; where your SOP differs from this app, your SOP governs.</p>
     </section>
     <!-- ================= PRO ================= -->
     <section class="view" id="view-pro">
       <button class="backbtn" id="pro-back" onclick="PRBack()">‹ More</button>
-      <h2 id="pro-state-title">Free version</h2>
+      <h2 id="pro-state-title">Everything is included</h2>
       <p class="lede" id="pro-state-sub"></p>
       <div class="card">
-        <h3>Free — included for everyone</h3>
+        <h3>Included</h3>
         <ul class="tierlist">
           <li>The full LUNAR call builder — assemble your exact transmission, field by field</li>
           <li>The complete Reference — LUNAR, the MAYDAY parameters, GRAB LIVES, MAYDAY vs Emergency Traffic, RIT &amp; radio terms</li>
           <li>3 training scenarios: Lost off the line · Low air, no exit · The bowing wall</li>
           <li>Drill summary stats — drills taken, pass rate, best time</li>
         </ul>
-        <h3>Pro — $0.99, one time</h3>
+        <h3>Also included</h3>
         <ul class="tierlist">
           <li>All 8 scenarios — plus entanglement, SCBA regulator failure, the missing-at-PAR call, and the second call-type judgment scenario</li>
-          <li>Full drill history (the free version shows the latest 5)</li>
-          <li>Everything in Free, forever — one time, no subscription</li>
+          <li>Full drill history</li>
+          <li>No subscription, no ads — nothing else to buy</li>
         </ul>
-        <p class="note">No subscription, no ads, no account. Pro is a one-time App Store purchase that restores with your Play account.</p>
-      </div>
-      <div id="pro-buy-wrap">
-        <button class="btn primary block" id="btn-buy" onclick="buyPro()">Unlock Pro — $0.99</button>
-        <div style="height:var(--sp-2)"></div>
-        <button class="btn block" id="btn-restore" onclick="restorePurchase()">Restore purchases</button>
-        <p class="promo-status" id="billing-status"></p>
+        <p class="note">No subscription, no ads, no account. This is the full edition — no in-app purchases, nothing held back.</p>
       </div>
       <p class="note" id="pro-gf-note" style="display:none">You bought Mayday Trainer when it was a paid app. This device keeps Pro permanently — nobody who paid ever hits a paywall here.</p>
       
@@ -732,7 +725,7 @@ function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return n
 function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 function hasPromo() { return lsGet(LS_PROMO) === "1"; }
 function hasGF() { return !!lsGet(LS_GF); }
-function isPro() { return lsGet(LS_PRO) === "1" || hasPromo() || hasGF(); }
+function isPro() { return true; } /* full edition 2026-12-17: everything included, no purchase/promo flow */
 function proSource() {
   if (hasGF()) return "grandfathered";
   if (lsGet(LS_PRO) === "1") return "purchase";
@@ -1033,7 +1026,7 @@ function renderDrillHome() {
     if (locked) {
       return '<div class="card"><h3>' + esc(s.title) + ' <span class="probadge">PRO</span></h3>' +
         '<p class="mut">' + (s.type === "mayday" ? "MAYDAY scenario — full LUNAR call" : "Call-type judgment — is this a MAYDAY?") + "</p>" +
-        '<div class="btnrow"><button class="btn" onclick="openPro(\'drills\')">Unlock with Pro — $0.99</button></div></div>';
+        '<div class="btnrow"><button class="btn" onclick="openPro(\'drills\')">What\'s included</button></div></div>';
     }
     return '<div class="card"><h3>' + esc(s.title) + (done ? ' <span class="pill pass">PASSED</span>' : "") + "</h3>" +
       '<p class="mut">' + (s.type === "mayday" ? "MAYDAY scenario — full LUNAR call" : "Call-type judgment — is this a MAYDAY?") + "</p>" +
@@ -1162,7 +1155,7 @@ function renderStats() {
   }).join("") : '<p class="mut">No drills yet. Head to Drills and make your first call.</p>';
   var shl = $("stats-history-lock");
   if (shl) shl.innerHTML = (!isPro() && hist.length > 5)
-    ? '<div class="card lockcard"><p class="note">The free version shows your latest 5 drills. Pro shows the full history.</p><div class="btnrow"><button class="btn" onclick="openPro(\'stats\')">Unlock Pro — $0.99</button></div></div>' : "";
+    ? '<div class="card lockcard"><p class="note">Your full drill history is included.</p><div class="btnrow"><button class="btn" onclick="openPro(\'stats\')">What\'s included</button></div></div>' : "";
 }
 function clearHistory() {
   store.set("history", []);
@@ -1211,7 +1204,6 @@ settingsInit();
    BillingBridge.buy() / restore() / refresh() with ZERO arguments;
    native pushes state as a JSON STRING through window.__onBilling.
    No bridge (preview) settles honestly and NEVER fake-unlocks. */
-var billingSeq = 0;
 function cap1(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 function sheetOpen() { var w = $("sheet-wrap"); return !!(w && w.classList.contains("open")); }
 function syncSub() {
@@ -1258,36 +1250,20 @@ window.__onNativeResume = function () { renderProState(); };
 
 /* ---------- Pro state rendering ---------- */
 function renderProState() {
-  var src = proSource(), pro = src !== "free";
   var title = $("pro-state-title"), sub = $("pro-state-sub");
   if (title) {
-    if (src === "grandfathered") {
-      title.textContent = "Pro — grandfathered";
-      sub.textContent = "You bought Mayday Trainer when it was a paid app, so Pro is on for you permanently — every feature, no paywall, ever. Thank you.";
-    } else if (src === "promo") {
-      title.textContent = "Pro — promo code";
-      sub.textContent = "Turned on by a promo code on this device. All 8 scenarios and your full drill history are on. Thank you.";
-    } else if (src === "purchase") {
-      title.textContent = "Pro is on";
-      sub.textContent = "All 8 scenarios and your full drill history are on. Thank you.";
-    } else {
-      title.textContent = "Free version";
-      sub.textContent = "The LUNAR builder, the full Reference and 3 scenarios are free. Pro adds all 8 scenarios and your full drill history — $0.99, one time.";
-    }
+    title.textContent = "Everything is included";
+    sub.textContent = "This is the full edition — all 8 scenarios and your full drill history are on. Thank you.";
   }
-  var bw = $("pro-buy-wrap"); if (bw) bw.style.display = pro ? "none" : "block";
-  var pc = $("promo-pro-card"); if (pc) pc.style.display = pro ? "none" : "block";
-  var mw = $("promo-more-wrap"); if (mw) mw.style.display = pro ? "none" : "block";
-  var gn = $("pro-gf-note"); if (gn) gn.style.display = src === "grandfathered" ? "block" : "none";
-  var hn = $("home-gf-note"); if (hn) hn.style.display = src === "grandfathered" ? "block" : "none";
+  var pc = $("promo-pro-card"); if (pc) pc.style.display = "none";
+  var mw = $("promo-more-wrap"); if (mw) mw.style.display = "none";
+  var gn = $("pro-gf-note"); if (gn) gn.style.display = "none";
+  var hn = $("home-gf-note"); if (hn) hn.style.display = "none";
   var ml = $("more-pro-label"), mh = $("more-pro-hint"), mb = $("more-pro-btn");
   if (ml) {
-    ml.textContent = src === "grandfathered" ? "Pro — grandfathered"
-      : src === "promo" ? "Pro — promo code"
-      : src === "purchase" ? "Pro — active" : "Free version";
-    mh.textContent = pro ? "All 8 scenarios and your full drill history are on."
-      : "The LUNAR builder, the full Reference and 3 scenarios are free. Pro adds all 8 scenarios and your full drill history — $0.99, one time.";
-    mb.textContent = pro ? "Pro ✓" : "See Pro";
+    ml.textContent = "Everything is included";
+    mh.textContent = "All 8 scenarios and your full drill history are on.";
+    mb.textContent = "Included \u2713";
   }
   if (window.__curView === "rigs" && typeof renderRigs === "function") renderRigs();
   if (window.__curView === "drills" && typeof renderDrillHome === "function") renderDrillHome();
@@ -1301,53 +1277,7 @@ function renderProState() {
 
 
 /* ---------- Billing (0-arg calls; string pushes) ---------- */
-function billingLine(txt) {
-  var a = $("billing-status"); if (a) a.textContent = txt;
-  var b = $("more-billing-status"); if (b) b.textContent = txt;
-}
-function buyPro() {
-  if (isPro()) { billingLine("Pro is already on for this device."); return; }
-  if (window.BillingBridge && BillingBridge.buy) {
-    billingLine("Opening App Store checkout…");
-    var seq = billingSeq;
-    setTimeout(function () {
-      if (billingSeq === seq && !isPro())
-        billingLine("App Store didn't respond — nothing was charged. Check your connection, or use Restore if you already bought Pro.");
-    }, 7000);
-    BillingBridge.buy();
-  } else {
-    billingLine("App Store billing isn't available in this preview — nothing was charged.");
-  }
-}
-function restorePurchase() {
-  if (window.BillingBridge && BillingBridge.restore) {
-    billingLine("Checking App Store for a past purchase…");
-    var seq = billingSeq;
-    setTimeout(function () {
-      if (billingSeq === seq && !isPro())
-        billingLine("App Store didn't respond — nothing was changed.");
-    }, 8000);
-    BillingBridge.restore();
-  } else billingLine("App Store billing isn't available in this preview.");
-}
-window.__onBilling = function (b) {
-  try {
-    if (!b) return;
-    if (typeof b === "string") { try { b = JSON.parse(b); } catch (e) { return; } }
-    billingSeq++;
-    if (b.owned) {
-      lsSet(LS_PRO, "1");
-      billingLine("Pro is active on this device.");
-    } else if (b.status === "ready") {
-      billingLine("App Store is ready" + (b.price ? " — Pro is " + b.price + ", one time." : "."));
-    } else if (b.status === "unavailable") {
-      billingLine(b.debug ? "App Store billing: unavailable (" + b.debug + ")" : "App Store billing is unavailable on this device right now.");
-    } else if (b.status === "connecting") {
-      billingLine("Connecting to App Store…");
-    }
-    renderProState();
-  } catch (e) {}
-};
+window.__onBilling = function () {};
 
 /* ---------- Drill back-state ---------- */
 window.__drillActive = function () {
